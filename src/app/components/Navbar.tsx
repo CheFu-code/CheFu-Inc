@@ -5,6 +5,7 @@ import {
     BriefcaseBusiness,
     CircleHelp,
     Code2,
+    ChevronDown,
     Home,
     Info,
     Package,
@@ -20,6 +21,13 @@ import { twMerge } from "tailwind-merge";
 import { accountAppUrl } from "../../lib/account-app";
 import { useCart } from "../../lib/cart";
 import { navLinks, useNavbar } from "./useNavbar";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
+
+const companyLinks = [
+    { name: "About", href: "/about" },
+    { name: "Investor & Funding Enquiries", href: "/investor-enquiries" },
+    { name: "Careers", href: "/careers" },
+];
 
 const navIcons: Record<string, LucideIcon> = {
     Home,
@@ -63,11 +71,22 @@ export function Navbar() {
                     </span>
                 </Link>
 
-                <div className="hidden items-center gap-3 md:flex">
+                <div className="hidden items-center gap-3 lg:flex">
                     <div className="flex items-center gap-1 rounded-full border border-[#e5e1dc] bg-white/70 p-1">
                         {navLinks.map((link) => {
                             const isActive = pathname === link.href;
                             const Icon = navIcons[link.name];
+
+                            if (link.name === "About") return (
+                                <DropdownMenu key="company">
+                                    <DropdownMenuTrigger className={clsx("flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3c5b]", companyLinks.some(item => item.href === pathname) ? "bg-[#1f3c5b] text-white" : "text-[#374151] hover:bg-[#f3f2ef]")}>
+                                        Company <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent align="start">
+                                        {companyLinks.map(item => <DropdownMenuItem key={item.href} asChild><Link href={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.name}</Link></DropdownMenuItem>)}
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+                            );
 
                             return (
                                 <Link
@@ -125,7 +144,7 @@ export function Navbar() {
                 </div>
 
                 {/* Mobile actions */}
-                <div className="flex items-center gap-2 md:hidden">
+                <div className="flex items-center gap-2 lg:hidden">
                     <Link
                         href="/store/cart"
                         aria-label={`Shopping cart${count > 0 ? `, ${count} ${count === 1 ? "item" : "items"}` : ", empty"}`}
@@ -200,7 +219,7 @@ export function Navbar() {
                             duration: 0.3,
                             ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="md:hidden overflow-hidden border-t border-[#e5e1dc] bg-[#f7f5f3]/95 backdrop-blur-xl"
+                        className="lg:hidden overflow-hidden border-t border-[#e5e1dc] bg-[#f7f5f3]/95 backdrop-blur-xl"
                     >
                         <motion.div
                             initial={{ opacity: 0, y: -8 }}
@@ -249,6 +268,10 @@ export function Navbar() {
                                 })}
                             </div>
 
+                            <div className="mt-4 border-t border-[#e5e1dc] pt-4">
+                                <p className="mb-2 px-4 text-sm font-semibold text-[#1f3c5b]">Company</p>
+                                {companyLinks.map(item => <Link key={item.href} href={item.href} onClick={() => setIsMobileMenuOpen(false)} aria-current={pathname === item.href ? "page" : undefined} className="block rounded-xl px-4 py-3 text-sm text-[#374151] hover:bg-[#eeeae6]">{item.name}</Link>)}
+                            </div>
                             <div className="my-4 h-px bg-slate-800/80" />
 
                             <div className="grid grid-cols-2 gap-2">

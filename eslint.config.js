@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['.next', 'dist', 'out', 'node_modules', 'functions/lib', 'next-env.d.ts']),
+  globalIgnores(['.next', '.next-review', 'test-results', 'playwright-report', 'dist', 'out', 'node_modules', 'functions/lib', 'next-env.d.ts']),
   {
     plugins: {
       '@next/next': nextPlugin,

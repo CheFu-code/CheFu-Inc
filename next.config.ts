@@ -29,6 +29,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  distDir: process.env.NEXT_BUILD_DIR || ".next",
   env: {
     NEXT_PUBLIC_CONSULTATION_URL:
       process.env.NEXT_PUBLIC_CONSULTATION_URL || process.env.NEXT_CONSULTATION_URL,

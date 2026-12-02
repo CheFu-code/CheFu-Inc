@@ -1,5 +1,5 @@
 const baseUrl = process.env.SMOKE_BASE_URL || 'https://chefu.co.za';
-const routes = ["/", "/api/health", "/contact"];
+const routes = ["/", "/api/health", "/contact", "/investor-enquiries"];
 
 if (!baseUrl) {
   console.log("SMOKE_BASE_URL is not set; skipping smoke checks.");

@@ -61,6 +61,7 @@ export const routes = [
     "/services/software",
     "/services/ai",
     "/contact",
+    "/investor-enquiries",
     "/docs/api",
     "/careers",
     "/blog",

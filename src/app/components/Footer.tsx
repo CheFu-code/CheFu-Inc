@@ -12,6 +12,7 @@ import { FaFacebook, FaWhatsapp } from 'react-icons/fa';
 export function Footer() {
     const companyLinks = [
         { label: "About", to: "/about" },
+        { label: "Investor & Funding Enquiries", to: "/investor-enquiries" },
         { label: "Products", to: "/products" },
         { label: "Careers", to: "/careers" },
         { label: "Insights", to: "/blog" },

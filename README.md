@@ -42,6 +42,7 @@ Routes are defined with the Next.js App Router under `src/app`.
 - `/services/software` - Software services
 - `/services/ai` - AI services
 - `/contact` - Contact
+- `/investor-enquiries` - Investor & Funding Enquiries
 - `/careers` - Careers
 - `/blog` - Blog/Insights
 - `/faq` - FAQ
@@ -98,7 +99,7 @@ Global style entry is `src/styles/index.css`, which imports:
 
 ## Notes
 
-- This project currently has no test script configured in `package.json`.
+- Run `npm run test:checkout` for the existing checkout tests.
 - Next.js writes production build artifacts to `.next/`.
 
 ## Careers Confirmation Emails (Resend HTTP API + Firebase Functions)
@@ -167,3 +168,36 @@ unless the team has explicitly chosen a shared default project.
   - `confirmationEmailId`
   - `confirmationEmailError`
   - `confirmationEmailUpdatedAt`
+
+
+## Investor & Funding Enquiries
+
+The `/investor-enquiries` page uses the existing site layout, Company navigation,
+footer, Products page and privacy policy. Per the revised scope, there is no form,
+backend integration, sign-in requirement or new email configuration. The CTA opens
+an email app addressed to the site's existing published `hello@chefu.co.za`
+contact address with the exact subject `Funding enquiry`. The page explains this
+and displays the address as a fallback. It makes no claim that an email was sent.
+No payment or automatic investment terms flow is involved.
+
+### Local review checks
+
+`npm run test:funding` runs desktop and mobile browser checks against a local
+production server with all external traffic blocked. It verifies the email CTA,
+requested copy, Products/privacy links, absence of a form or submission requests,
+navigation and layout overflow. It uses installed Microsoft Edge via Playwright.
+
+If a development server is running, use a separate build directory in PowerShell:
+
+```powershell
+$env:NEXT_BUILD_DIR = ".next-review"
+npm run lint
+npm run test:checkout
+npm run build
+npm run typecheck
+npm run test:funding
+```
+
+`NEXT_BUILD_DIR` is optional; normal builds continue to use `.next`. Browser tests
+use `.next-review` unless the variable specifies another directory. Screenshots
+and failure traces are saved under ignored `test-results/`.
