@@ -10,7 +10,7 @@ import {
     Info,
     Package,
     Menu,
-    ShoppingCart,
+    // ShoppingCart,
     Store,
     X,
     type LucideIcon,
@@ -19,7 +19,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { twMerge } from "tailwind-merge";
 import { accountAppUrl } from "../../lib/account-app";
-import { useCart } from "../../lib/cart";
+// import { useCart } from "../../lib/cart";
 import { navLinks, useNavbar } from "./useNavbar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
 
@@ -49,7 +49,7 @@ export function Navbar() {
         pathname,
         setIsMobileMenuOpen,
     } = useNavbar();
-    const { count } = useCart();
+    // const { count } = useCart();
 
     return (
         <nav
@@ -127,6 +127,7 @@ export function Navbar() {
                         />
                     ) : null}
 
+                    {/* Header cart temporarily hidden.
                     <Link
                         href="/store/cart"
                         aria-label={`Shopping cart${count > 0 ? `, ${count} ${count === 1 ? "item" : "items"}` : ", empty"}`}
@@ -139,12 +140,14 @@ export function Navbar() {
                             </span>
                         )}
                     </Link>
+                    */}
 
                     
                 </div>
 
                 {/* Mobile actions */}
                 <div className="flex items-center gap-2 lg:hidden">
+                    {/* Header cart temporarily hidden.
                     <Link
                         href="/store/cart"
                         aria-label={`Shopping cart${count > 0 ? `, ${count} ${count === 1 ? "item" : "items"}` : ", empty"}`}
@@ -157,6 +160,7 @@ export function Navbar() {
                             </span>
                         )}
                     </Link>
+                    */}
 
                     <button
                         type="button"
